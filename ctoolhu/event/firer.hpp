@@ -6,6 +6,7 @@
 
 #include "aggregator.hpp"
 #include <type_traits>
+#include <utility>
 
 namespace Ctoolhu::Event {
 
@@ -18,18 +19,18 @@ namespace Ctoolhu::Event {
 		Private::SingleAggregator<Event>::Instance().Fire(e);
 	}
 
-	//for firing const events with data
-	template <class Event>
-	void Fire(const Event &e)
-	{
-		Private::SingleAggregator<Event>::Instance().Fire(e);
-	}
-
 	//for firing events with data expecting some data back
 	template <class Event>
 	void Fire(Event &e)
 	{
 		Private::SingleAggregator<Event>::Instance().Fire(e);
+	}
+
+	//for firing temporary events
+	template <class Event>
+	void Fire(Event &&e)
+	{
+		Private::SingleAggregator<Event>::Instance().Fire(std::forward<Event>(e));
 	}
 
 } //ns Ctoolhu::Event
